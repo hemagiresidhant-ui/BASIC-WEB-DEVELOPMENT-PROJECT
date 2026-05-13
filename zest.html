@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>ZEST'25</title>
+		<style>
+			* {
+				margin : 0;
+				box-sizing : border-box;
+			}
+			#mainContent {
+      			display: none;
+    			}
+   			#intro {
+      			font-size: 100px;
+      			letter-spacing: 10px;
+      			font-family: "Lucida Console", monospace;
+				font-style: italic;
+				color: white;
+				text-align: center;
+				background-color: black;
+				height: 100vh;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+			.letter {
+				 opacity: 0;
+				 display: inline-block;
+				 transition: opacity 0.5s ease-in;
+			}
+
+			.letter.show {
+				opacity: 1;
+			}
+			.back {
+				position : fixed;
+				min-width : 100%;
+				min-height : 100%;
+				z-index : -1;
+				
+			}
+			.link {
+				background : #b5bbba;
+				padding : 25px;
+				position : relative;
+				z-index : 1;
+			}
+			a {
+				font-size : 30px;
+				color : #613b3a;
+				text-decoration : none;
+				margin-right : 215px;
+				margin-left : 120px;
+			}
+			.content {
+				position : relative;
+				z-index : 1;
+				color : white;	
+				padding : 100px;
+			}
+			div h1 {
+				font-size : 220px;
+				text-align : center;
+				padding-top : 0px;
+				font-family: "Lucida Console", monospace;
+				font-style : italic; 
+			}
+			div h2 {
+				font-size : 40px;
+				text-align : center;
+				padding-top : 10px;
+				font-style : italic;
+			}
+			img {
+				width : 180px;
+				margin : 40px;
+				margin-bottom : 0px;
+				padding-bottom : 0px;
+			}
+		</style>	
+	</head>
+	<body>
+		<div id = "intro"></div>
+			<video class = "back" autoplay muted loop>
+				<source src = "https://videos.pexels.com/video-files/2715412/2715412-uhd_2560_1440_30fps.mp4" type = "video/mp4">
+			</video>
+			<div class = "link">
+				<a href = "zest.html" target = "_self">ZEST'25</a>
+				<a href = "event.html" target = "_self">Events</a>
+				<a href = "mara.html" target = "_self">Marathon</a>
+				<a href = "https://drive.google.com/file/d/1IWCJt4ex3hNpzjUlvk7FT7BRbNuoXyOG/view?usp=sharing" target = "_self">Rulebook</a>
+			</div>
+			<img src = "./image.png" alt = "logo of coep">
+			<img src = "./logo.png" alt = "logo of zest">
+			<div class = "content">
+				<h1>ZEST'25</h1>
+				<h2>The Ascent of Glory</h2>
+			</div>
+		</div>
+		<script>
+    			const text = "ZEST'25";
+    			const container = document.getElementById("intro");
+
+    			text.split('').forEach((char, index) => {
+      			const span = document.createElement("span");
+      			span.textContent = char;
+      			span.classList.add("letter");
+      			container.appendChild(span);
+	
+      			setTimeout(() => {
+        				span.classList.add("show");
+	
+      				// After last letter, show main content and hide intro
+        				if (index === text.length - 1) {
+          				setTimeout(() => {
+            					document.getElementById("intro").style.display = "none";
+            					document.getElementById("mainContent").style.display = "block";
+          				}, 1000); // wait 1s after last letter
+       				}
+      			}, index * 400);
+    			});
+  		</script>
+	</body>
+</html>
